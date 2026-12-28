@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hungarian Roleplay Bot – Dashboard</title>
 <style>
-:root {
+:root{
  --bg:#080713;--panel:rgba(25,19,46,.84);
  --line:rgba(164,125,255,.23);--text:#f7f3ff;
  --muted:#aaa1c7;--purple:#8b5cff;
@@ -178,7 +178,6 @@ textarea.control{min-height:120px;resize:vertical}
        <button class="btn" id="saveEmbed">💾 Vázlat mentése</button>
        <button class="btn ghost" id="clearEmbed">Új embed</button>
       </div>
-      <div class="module-note">A Küldés gomb valódi Discord-embedet küld a kiválasztott csatornába.</div>
      </div>
 
      <div class="panel">
@@ -205,17 +204,18 @@ textarea.control{min-height:120px;resize:vertical}
       <div class="panelhead"><h2>👋 Welcomer beállítások</h2><span class="status">WELCOME</span></div>
       <div class="switchrow"><b>Üdvözlő rendszer</b><input type="checkbox" class="switch" id="welcomeEnabled" checked></div>
       <div class="field"><label>Üdvözlő csatorna</label><select class="control" id="welcomeChannel"></select></div>
-      <div class="field"><label>Embed cím</label><input class="control" id="welcomeTitle" value="👋 Üdvözlünk a szerveren!"></div>
-      <div class="field"><label>Üzenet</label><textarea class="control" id="welcomeText">Szia {mention}! Örülünk, hogy csatlakoztál a(z) {server} szerverhez! 🎉</textarea></div>
+      <div class="field"><label>Embed cím</label><input class="control" id="welcomeTitle" maxlength="256" value="👋 Üdvözlünk a szerveren!"></div>
+      <div class="field"><label>Üzenet</label><textarea class="control" id="welcomeText" maxlength="4096">Szia {mention}! Örülünk, hogy csatlakoztál a(z) {server} szerverhez! 🎉</textarea></div>
       <div class="field"><label>Embed színe</label><input class="control color" type="color" id="welcomeColor" value="#8b5cff"></div>
-      <button class="btn" id="saveWelcome">💾 Vázlat mentése</button>
-      <div class="module-note">A Welcomer tényleges Discord-beállításait külön kötjük be.</div>
+      <button class="btn" id="saveWelcome">💾 Mentés</button>
+      <div class="module-note">Változók: {mention}, {name}, {server}, {count}. Ezeket a bot automatikusan behelyettesíti.</div>
      </div>
      <div class="panel">
       <div class="panelhead"><h2>Élő előnézet</h2><span class="status">LIVE PREVIEW</span></div>
       <div class="preview" id="welcomePreview">
        <h3 id="welcomePreviewTitle"></h3><p id="welcomePreviewText"></p>
       </div>
+      <p class="hint" id="welcomeStatus">A beállítások betöltése...</p>
      </div>
     </div>
    </section>
@@ -229,17 +229,18 @@ textarea.control{min-height:120px;resize:vertical}
       <div class="panelhead"><h2>🚪 Leaver beállítások</h2><span class="status">LEAVE</span></div>
       <div class="switchrow"><b>Távozó üzenetek</b><input type="checkbox" class="switch" id="leaveEnabled" checked></div>
       <div class="field"><label>Távozó csatorna</label><select class="control" id="leaveChannel"></select></div>
-      <div class="field"><label>Embed cím</label><input class="control" id="leaveTitle" value="👋 Egy tagunk távozott"></div>
-      <div class="field"><label>Üzenet</label><textarea class="control" id="leaveText">Sajnáljuk, hogy elmész, {name}. Reméljük, még visszatérsz! 💜</textarea></div>
+      <div class="field"><label>Embed cím</label><input class="control" id="leaveTitle" maxlength="256" value="👋 Egy tagunk távozott"></div>
+      <div class="field"><label>Üzenet</label><textarea class="control" id="leaveText" maxlength="4096">Sajnáljuk, hogy elmész, {name}. Reméljük, még visszatérsz! 💜</textarea></div>
       <div class="field"><label>Embed színe</label><input class="control color" type="color" id="leaveColor" value="#a45bff"></div>
-      <button class="btn" id="saveLeave">💾 Vázlat mentése</button>
-      <div class="module-note">A Leaver tényleges Discord-beállításait külön kötjük be.</div>
+      <button class="btn" id="saveLeave">💾 Mentés</button>
+      <div class="module-note">Változók: {mention}, {name}, {server}, {count}. Ezeket a bot automatikusan behelyettesíti.</div>
      </div>
      <div class="panel">
       <div class="panelhead"><h2>Élő előnézet</h2><span class="status">LIVE PREVIEW</span></div>
       <div class="preview" id="leavePreview">
        <h3 id="leavePreviewTitle"></h3><p id="leavePreviewText"></p>
       </div>
+      <p class="hint" id="leaveStatus">A beállítások betöltése...</p>
      </div>
     </div>
    </section>
@@ -250,21 +251,23 @@ textarea.control{min-height:120px;resize:vertical}
 <div id="toastHost"></div>
 
 <script>
-const API_BASE="https://hungarianroleplaybot.fadehost.app";
-const TOKEN_KEY="hrp_dashboard_token";
-const USER_KEY="hrp_dashboard_user";
-const $=id=>document.getElementById(id);
-let selectedGuild=null;
+const API_BASE = "https://hungarianroleplaybot.fadehost.app";
+const TOKEN_KEY = "hrp_dashboard_token";
+const USER_KEY = "hrp_dashboard_user";
+const $ = id => document.getElementById(id);
 
-function notify(message){
- const toast=document.createElement("div");
- toast.className="toast";
- toast.textContent=message;
+let selectedGuild = null;
+
+function notify(message) {
+ const toast = document.createElement("div");
+ toast.className = "toast";
+ toast.textContent = message;
  $("toastHost").append(toast);
- setTimeout(()=>toast.remove(),3500);
+ setTimeout(() => toast.remove(), 3500);
 }
 
-for(let i=0;i<85;i++){
+// Háttércsillagok
+for (let i=0;i<85;i++) {
  const star=document.createElement("i");
  star.className="star";
  const size=1+Math.random()*2;
@@ -277,38 +280,51 @@ for(let i=0;i<85;i++){
  $("stars").append(star);
 }
 
-function showScreen(name){
+function showScreen(name) {
  $("loginScreen").classList.toggle("hidden",name!=="login");
  $("serverScreen").classList.toggle("hidden",name!=="servers");
  $("dashboardScreen").classList.toggle("hidden",name!=="dashboard");
 }
 
-function apiRequest(path,options={}){
+function apiRequest(path,options={}) {
  const headers=new Headers(options.headers||{});
  const token=sessionStorage.getItem(TOKEN_KEY);
- if(token)headers.set("Authorization","Bearer "+token);
+ if(token) headers.set("Authorization","Bearer "+token);
  return fetch(API_BASE+path,{...options,headers});
 }
 
-function renderHeaderUser(user){
+async function readResponse(response) {
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) {
+  throw new Error(data.error||"Ismeretlen szerverhiba.");
+ }
+ return data;
+}
+
+function renderHeaderUser(user) {
  const host=$("headerUser");
  host.replaceChildren();
+
  const avatar=document.createElement("span");
  avatar.className="avatar";
  avatar.textContent=(user.username||"D").slice(0,1).toUpperCase();
+
  const name=document.createElement("span");
  name.className="username";
  name.textContent=user.username||"Discord-fiók";
+
  const logout=document.createElement("button");
  logout.className="btn ghost";
  logout.textContent="Kilépés";
  logout.onclick=logoutDiscord;
+
  host.append(avatar,name,logout);
 }
 
-function renderLoggedOutHeader(){
+function renderLoggedOutHeader() {
  const host=$("headerUser");
  host.replaceChildren();
+
  const button=document.createElement("button");
  button.className="discord-btn";
  button.textContent="◉ Bejelentkezés Discorddal";
@@ -316,42 +332,49 @@ function renderLoggedOutHeader(){
  host.append(button);
 }
 
-function beginDiscordLogin(){
+function beginDiscordLogin() {
  location.href=API_BASE+"/login";
 }
 
 $("discordLogin").onclick=beginDiscordLogin;
 $("loginMain").onclick=beginDiscordLogin;
 
-async function handleDiscordCallback(code){
- try{
+// Discord visszaérkezés
+async function handleDiscordCallback(code) {
+ try {
   const response=await fetch(API_BASE+"/api/auth/exchange",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({code})
   });
-  if(!response.ok)throw new Error("Login exchange failed");
-  const data=await response.json();
+
+  const data=await readResponse(response);
+
   sessionStorage.setItem(TOKEN_KEY,data.token);
   sessionStorage.setItem(USER_KEY,JSON.stringify(data.user));
+
   history.replaceState(null,"",location.pathname+location.search);
   renderHeaderUser(data.user);
   await loadDiscordServers();
- }catch(error){
+
+ } catch(error) {
   console.error(error);
   history.replaceState(null,"",location.pathname+location.search);
-  notify("Nem sikerült a Discord-belépés. Próbáld újra!");
+  notify("Nem sikerült a Discord-belépés: "+error.message);
   showScreen("login");
  }
 }
 
-async function loadDiscordServers(){
+// Szerverek betöltése
+async function loadDiscordServers() {
  showScreen("servers");
  const list=$("serverList");
  list.innerHTML='<div class="server-empty">Szerverek betöltése...</div>';
- try{
+
+ try {
   const response=await apiRequest("/api/guilds");
-  if(response.status===401){
+
+  if(response.status===401) {
    sessionStorage.removeItem(TOKEN_KEY);
    sessionStorage.removeItem(USER_KEY);
    renderLoggedOutHeader();
@@ -359,93 +382,266 @@ async function loadDiscordServers(){
    notify("A belépés lejárt. Jelentkezz be újra!");
    return;
   }
-  if(!response.ok)throw new Error("Server list loading failed");
-  const data=await response.json();
+
+  const data=await readResponse(response);
   const guilds=(data.guilds||[]).filter(g=>g.bot_present);
   list.replaceChildren();
-  if(!guilds.length){
+
+  if(!guilds.length) {
    list.innerHTML='<div class="server-empty">Nem találtunk olyan szervert, ahol a bot jelen van.</div>';
    return;
   }
+
   guilds.forEach(guild=>{
    const card=document.createElement("div");
    card.className="server-card";
+
    const icon=document.createElement("div");
    icon.className="server-icon";
-   if(guild.icon){
+
+   if(guild.icon) {
     const img=document.createElement("img");
     img.src=`https://cdn.discordapp.com/icons/${encodeURIComponent(guild.id)}/${encodeURIComponent(guild.icon)}.png?size=128`;
     img.alt="";
     icon.append(img);
-   }else{
+   } else {
     icon.textContent=(guild.name||"D").slice(0,1).toUpperCase();
    }
+
    const info=document.createElement("div");
    info.className="server-info";
+
    const name=document.createElement("b");
    name.textContent=guild.name||"Discord szerver";
+
    const status=document.createElement("small");
    status.textContent=guild.can_manage?"Kezelhető szerver":"Nincs kezelési jogosultság";
+
    info.append(name,status);
    card.append(icon,info);
-   if(guild.can_manage){
+
+   if(guild.can_manage) {
     const manage=document.createElement("button");
     manage.className="btn";
     manage.textContent="Kezelés";
     manage.onclick=()=>openGuildDashboard(guild);
     card.append(manage);
    }
+
    list.append(card);
   });
- }catch(error){
+
+ } catch(error) {
   console.error(error);
   list.innerHTML='<div class="server-empty">Nem sikerült betölteni a szervereket. Ellenőrizd a FadeHost alkalmazást.</div>';
  }
 }
 
-async function openGuildDashboard(guild){
- try{
-  const response=await apiRequest("/api/guilds/"+encodeURIComponent(guild.id)+"/select",{method:"POST"});
-  if(!response.ok)throw new Error("Server selection failed");
+// Szerver kiválasztása
+async function openGuildDashboard(guild) {
+ try {
+  const response=await apiRequest(
+   "/api/guilds/"+encodeURIComponent(guild.id)+"/select",
+   {method:"POST"}
+  );
+
+  await readResponse(response);
+
   selectedGuild=guild;
   $("selectedServerName").textContent=guild.name;
   showScreen("dashboard");
+
   await loadChannels();
-  loadGuildDrafts();
+  await loadModuleSettings("welcome");
+  await loadModuleSettings("leave");
+  loadEmbedDraft();
+
   updatePreviews();
- }catch(error){
+
+ } catch(error) {
   console.error(error);
-  notify("Nem sikerült kiválasztani a szervert.");
+  notify("Nem sikerült betölteni a szervert: "+error.message);
  }
 }
 
-async function loadChannels(){
- const selectors=[$("embedChannel"),$("welcomeChannel"),$("leaveChannel")];
- selectors.forEach(s=>s.innerHTML='<option value="">Csatornák betöltése...</option>');
- try{
-  const response=await apiRequest("/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/channels");
-  if(!response.ok)throw new Error("Channel list failed");
-  const data=await response.json();
+// Discord csatornák betöltése
+async function loadChannels() {
+ const selectors=[
+  $("embedChannel"),
+  $("welcomeChannel"),
+  $("leaveChannel")
+ ];
+
+ selectors.forEach(s=>{
+  s.innerHTML='<option value="">Csatornák betöltése...</option>';
+ });
+
+ try {
+  const response=await apiRequest(
+   "/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/channels"
+  );
+
+  const data=await readResponse(response);
+
   selectors.forEach(select=>{
+   const oldValue=select.value;
    select.innerHTML='<option value="">Válassz csatornát...</option>';
+
    (data.channels||[]).forEach(channel=>{
     const option=document.createElement("option");
     option.value=channel.id;
     option.textContent="#"+channel.name;
     select.append(option);
    });
-   if(!(data.channels||[]).length)
+
+   if(oldValue) select.value=oldValue;
+
+   if(!data.channels?.length) {
     select.innerHTML='<option value="">Nem található csatorna</option>';
+   }
   });
- }catch(error){
+
+ } catch(error) {
   console.error(error);
-  selectors.forEach(s=>s.innerHTML='<option value="">Nem sikerült betölteni</option>');
-  notify("Nem sikerült betölteni a csatornákat. Ellenőrizd a bot jogosultságait.");
+  selectors.forEach(s=>{
+   s.innerHTML='<option value="">Nem sikerült betölteni</option>';
+  });
+  notify("Csatornalista hiba: "+error.message);
  }
 }
 
-async function logoutDiscord(){
- try{await apiRequest("/api/auth/logout",{method:"POST"});}catch(e){console.error(e);}
+// Modulbeállítások betöltése a FadeHostról
+async function loadModuleSettings(module) {
+ const isWelcome=module==="welcome";
+
+ const ids=isWelcome
+  ? {
+    enabled:"welcomeEnabled",
+    channel:"welcomeChannel",
+    title:"welcomeTitle",
+    message:"welcomeText",
+    color:"welcomeColor",
+    status:"welcomeStatus"
+   }
+  : {
+    enabled:"leaveEnabled",
+    channel:"leaveChannel",
+    title:"leaveTitle",
+    message:"leaveText",
+    color:"leaveColor",
+    status:"leaveStatus"
+   };
+
+ try {
+  const response=await apiRequest(
+   "/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/"+module
+  );
+
+  const data=await readResponse(response);
+
+  $(ids.enabled).checked=!!data.enabled;
+  $(ids.channel).value=data.channel_id||"";
+  $(ids.title).value=data.title||"";
+  $(ids.message).value=data.message||"";
+  $(ids.color).value=data.color||"#8b5cff";
+
+  $(ids.status).textContent="A szerver beállításai betöltve.";
+
+ } catch(error) {
+  console.error(error);
+  $(ids.status).textContent="Nem sikerült betölteni: "+error.message;
+  notify("A "+module+" beállításai nem tölthetők be: "+error.message);
+ }
+}
+
+// Modulbeállítások mentése a FadeHostra
+async function saveModuleSettings(module) {
+ if(!selectedGuild) {
+  notify("Előbb válassz szervert!");
+  return;
+ }
+
+ const isWelcome=module==="welcome";
+
+ const ids=isWelcome
+  ? {
+    enabled:"welcomeEnabled",
+    channel:"welcomeChannel",
+    title:"welcomeTitle",
+    message:"welcomeText",
+    color:"welcomeColor",
+    status:"welcomeStatus"
+   }
+  : {
+    enabled:"leaveEnabled",
+    channel:"leaveChannel",
+    title:"leaveTitle",
+    message:"leaveText",
+    color:"leaveColor",
+    status:"leaveStatus"
+   };
+
+ const payload={
+  enabled:$(ids.enabled).checked,
+  channel_id:$(ids.channel).value,
+  title:$(ids.title).value.trim(),
+  message:$(ids.message).value.trim(),
+  color:$(ids.color).value
+ };
+
+ if(payload.enabled&&!payload.channel_id) {
+  notify("Válassz csatornát a bekapcsolt modulhoz!");
+  return;
+ }
+
+ if(payload.enabled&&!payload.title&&!payload.message) {
+  notify("Adj címet vagy üzenetet!");
+  return;
+ }
+
+ const button=$(isWelcome?"saveWelcome":"saveLeave");
+ button.disabled=true;
+ button.textContent="Mentés...";
+
+ try {
+  const response=await apiRequest(
+   "/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/"+module,
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+   }
+  );
+
+  await readResponse(response);
+
+  $(ids.status).textContent=payload.enabled
+   ?"Beállítások mentve és bekapcsolva."
+   :"Beállítások mentve, a modul kikapcsolva.";
+
+  notify(
+   (isWelcome?"Welcomer":"Leaver")+
+   (payload.enabled?" sikeresen bekapcsolva!":" kikapcsolva és elmentve!")
+  );
+
+ } catch(error) {
+  console.error(error);
+  $(ids.status).textContent="Mentési hiba: "+error.message;
+  notify("Nem sikerült menteni: "+error.message);
+ } finally {
+  button.disabled=false;
+  button.textContent="💾 Mentés";
+ }
+}
+
+// Kilépés
+async function logoutDiscord() {
+ try {
+  await apiRequest("/api/auth/logout",{method:"POST"});
+ } catch(error) {
+  console.error(error);
+ }
+
  sessionStorage.removeItem(TOKEN_KEY);
  sessionStorage.removeItem(USER_KEY);
  selectedGuild=null;
@@ -456,68 +652,68 @@ async function logoutDiscord(){
 $("logoutBtn").onclick=logoutDiscord;
 $("backServers").onclick=loadDiscordServers;
 
+// Navigáció
 document.querySelectorAll(".nav").forEach(button=>{
  button.addEventListener("click",()=>{
-  document.querySelectorAll(".nav").forEach(item=>item.classList.toggle("active",item===button));
-  document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));
+  document.querySelectorAll(".nav").forEach(item=>{
+   item.classList.toggle("active",item===button);
+  });
+
+  document.querySelectorAll(".page").forEach(page=>{
+   page.classList.toggle("active",page.id===button.dataset.page);
+  });
  });
 });
 
-function storageKey(module){
- return "hrp_"+(selectedGuild?selectedGuild.id:"default")+"_"+module;
-}
-function saveLocal(module,data){
- localStorage.setItem(storageKey(module),JSON.stringify(data));
-}
-function loadLocal(module){
- try{return JSON.parse(localStorage.getItem(storageKey(module))||"null");}
- catch{return null;}
-}
-
-function loadGuildDrafts(){
- const e=loadLocal("embed");
- if(e){
-  $("embedTitle").value=e.title||"";
-  $("embedDescription").value=e.description||"";
-  $("embedChannel").value=e.channel||"";
-  $("embedColor").value=e.color||"#8b5cff";
- }
- const w=loadLocal("welcome");
- if(w){
-  $("welcomeEnabled").checked=w.enabled!==false;
-  $("welcomeChannel").value=w.channel||"";
-  $("welcomeTitle").value=w.title||"";
-  $("welcomeText").value=w.text||"";
-  $("welcomeColor").value=w.color||"#8b5cff";
- }
- const l=loadLocal("leave");
- if(l){
-  $("leaveEnabled").checked=l.enabled!==false;
-  $("leaveChannel").value=l.channel||"";
-  $("leaveTitle").value=l.title||"";
-  $("leaveText").value=l.text||"";
-  $("leaveColor").value=l.color||"#a45bff";
- }
- updatePreviews();
-}
-
-function updateEmbedPreview(){
+// EMBED
+function updateEmbedPreview() {
  $("embedPreviewTitle").textContent=$("embedTitle").value||"Embed címe";
  $("embedPreviewDescription").textContent=$("embedDescription").value||"Itt jelenik meg az üzeneted előnézete.";
  $("embedPreview").style.setProperty("--accent",$("embedColor").value);
 }
-["embedTitle","embedDescription","embedColor"].forEach(id=>$(id).addEventListener("input",updateEmbedPreview));
 
-$("saveEmbed").onclick=()=>{
- if(!selectedGuild)return notify("Előbb válassz szervert!");
- saveLocal("embed",{
-  title:$("embedTitle").value,
-  description:$("embedDescription").value,
-  channel:$("embedChannel").value,
-  color:$("embedColor").value
- });
- notify("Embed vázlat elmentve ezen az eszközön.");
-};
+["embedTitle","embedDescription","embedColor"].forEach(id=>{
+ $(id).addEventListener("input",updateEmbedPreview);
+});
+
+function saveEmbedDraft() {
+ if(!selectedGuild) return notify("Előbb válassz szervert!");
+
+ localStorage.setItem(
+  "hrp_embed_"+selectedGuild.id,
+  JSON.stringify({
+   title:$("embedTitle").value,
+   description:$("embedDescription").value,
+   channel:$("embedChannel").value,
+   color:$("embedColor").value
+  })
+ );
+
+ notify("Embed vázlat mentve ezen az eszközön.");
+}
+
+function loadEmbedDraft() {
+ if(!selectedGuild) return;
+
+ try {
+  const data=JSON.parse(
+   localStorage.getItem("hrp_embed_"+selectedGuild.id)||"null"
+  );
+
+  if(data) {
+   $("embedTitle").value=data.title||"";
+   $("embedDescription").value=data.description||"";
+   $("embedChannel").value=data.channel||"";
+   $("embedColor").value=data.color||"#8b5cff";
+  }
+ } catch(error) {
+  console.error(error);
+ }
+ updateEmbedPreview();
+}
+
+$("saveEmbed").onclick=saveEmbedDraft;
+
 $("clearEmbed").onclick=()=>{
  $("embedTitle").value="";
  $("embedDescription").value="";
@@ -527,114 +723,146 @@ $("clearEmbed").onclick=()=>{
  notify("Új embed létrehozva.");
 };
 
+// VALÓDI EMBEDKÜLDÉS
 $("sendEmbed").onclick=async()=>{
- if(!selectedGuild)return notify("Előbb válassz szervert!");
+ if(!selectedGuild) return notify("Előbb válassz szervert!");
+
  const channelId=$("embedChannel").value;
  const title=$("embedTitle").value.trim();
  const description=$("embedDescription").value.trim();
- if(!channelId)return notify("Válassz Discord-csatornát!");
- if(!title&&!description)return notify("Adj címet vagy leírást az embedhez!");
+
+ if(!channelId) return notify("Válassz Discord-csatornát!");
+ if(!title&&!description) return notify("Adj címet vagy leírást az embedhez!");
+
  const button=$("sendEmbed");
  button.disabled=true;
  button.textContent="Küldés...";
- try{
-  const response=await apiRequest("/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/embed",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    channel_id:channelId,
-    title,
-    description,
-    color:$("embedColor").value
-   })
-  });
-  const data=await response.json();
-  if(!response.ok)throw new Error(data.error||"Discord küldési hiba");
+
+ try {
+  const response=await apiRequest(
+   "/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/embed",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+     channel_id:channelId,
+     title,
+     description,
+     color:$("embedColor").value
+    })
+   }
+  );
+
+  const data=await readResponse(response);
+
   $("embedStatus").textContent="Sikeresen elküldve a Discordra!";
   notify("Az embed sikeresen elküldve!");
- }catch(error){
+
+ } catch(error) {
   console.error(error);
   $("embedStatus").textContent=error.message;
-  notify("Hiba: "+error.message);
- }finally{
+  notify("Embedküldési hiba: "+error.message);
+ } finally {
   button.disabled=false;
   button.textContent="🚀 Küldés Discordra";
  }
 };
 
-function updateWelcomePreview(){
+// WELCOMER ELŐNÉZET
+function updateWelcomePreview() {
  const server=selectedGuild?selectedGuild.name:"Szerver";
- $("welcomePreviewTitle").textContent=$("welcomeTitle").value||"Üdvözlőüzenet";
- $("welcomePreviewText").textContent=$("welcomeText").value.replaceAll("{mention}","@ÚjTag").replaceAll("{name}","ÚjTag").replaceAll("{server}",server).replaceAll("{count}","128");
- $("welcomePreview").style.setProperty("--accent",$("welcomeColor").value);
-}
-["welcomeTitle","welcomeText","welcomeColor"].forEach(id=>$(id).addEventListener("input",updateWelcomePreview));
-$("saveWelcome").onclick=()=>{
- saveLocal("welcome",{
-  enabled:$("welcomeEnabled").checked,
-  channel:$("welcomeChannel").value,
-  title:$("welcomeTitle").value,
-  text:$("welcomeText").value,
-  color:$("welcomeColor").value
- });
- notify("Welcomer vázlat elmentve ezen az eszközön.");
-};
 
-function updateLeavePreview(){
+ $("welcomePreviewTitle").textContent=
+  $("welcomeTitle").value||"Üdvözlőüzenet";
+
+ $("welcomePreviewText").textContent=
+  $("welcomeText").value
+   .replaceAll("{mention}","@ÚjTag")
+   .replaceAll("{user}","@ÚjTag")
+   .replaceAll("{name}","ÚjTag")
+   .replaceAll("{server}",server)
+   .replaceAll("{count}","128");
+
+ $("welcomePreview").style.setProperty(
+  "--accent",$("welcomeColor").value
+ );
+}
+
+// LEAVER ELŐNÉZET
+function updateLeavePreview() {
  const server=selectedGuild?selectedGuild.name:"Szerver";
- $("leavePreviewTitle").textContent=$("leaveTitle").value||"Távozó üzenet";
- $("leavePreviewText").textContent=$("leaveText").value.replaceAll("{mention}","@Tag").replaceAll("{name}","Tag").replaceAll("{server}",server).replaceAll("{count}","128");
- $("leavePreview").style.setProperty("--accent",$("leaveColor").value);
-}
-["leaveTitle","leaveText","leaveColor"].forEach(id=>$(id).addEventListener("input",updateLeavePreview));
-$("saveLeave").onclick=()=>{
- saveLocal("leave",{
-  enabled:$("leaveEnabled").checked,
-  channel:$("leaveChannel").value,
-  title:$("leaveTitle").value,
-  text:$("leaveText").value,
-  color:$("leaveColor").value
- });
- notify("Leaver vázlat elmentve ezen az eszközön.");
-};
 
-function updatePreviews(){
+ $("leavePreviewTitle").textContent=
+  $("leaveTitle").value||"Távozó üzenet";
+
+ $("leavePreviewText").textContent=
+  $("leaveText").value
+   .replaceAll("{mention}","@Tag")
+   .replaceAll("{user}","Tag")
+   .replaceAll("{name}","Tag")
+   .replaceAll("{server}",server)
+   .replaceAll("{count}","128");
+
+ $("leavePreview").style.setProperty(
+  "--accent",$("leaveColor").value
+ );
+}
+
+function updatePreviews() {
  updateEmbedPreview();
  updateWelcomePreview();
  updateLeavePreview();
 }
 
-async function initializeDashboard(){
+["welcomeTitle","welcomeText","welcomeColor"].forEach(id=>{
+ $(id).addEventListener("input",updateWelcomePreview);
+});
+
+["leaveTitle","leaveText","leaveColor"].forEach(id=>{
+ $(id).addEventListener("input",updateLeavePreview);
+});
+
+$("saveWelcome").onclick=()=>saveModuleSettings("welcome");
+$("saveLeave").onclick=()=>saveModuleSettings("leave");
+
+// INDÍTÁS
+async function initializeDashboard() {
  const params=new URLSearchParams(location.hash.slice(1));
  const code=params.get("oauth_code");
  const error=params.get("oauth_error");
- if(error){
+
+ if(error) {
   history.replaceState(null,"",location.pathname+location.search);
   notify("A Discord-belépés megszakadt.");
   showScreen("login");
   return;
  }
- if(code){
+
+ if(code) {
   await handleDiscordCallback(code);
   return;
  }
+
  const token=sessionStorage.getItem(TOKEN_KEY);
- if(token){
-  try{
+
+ if(token) {
+  try {
    const user=JSON.parse(sessionStorage.getItem(USER_KEY)||"{}");
    renderHeaderUser(user);
    await loadDiscordServers();
    return;
-  }catch(error){
+  } catch(error) {
    console.error(error);
    sessionStorage.removeItem(TOKEN_KEY);
    sessionStorage.removeItem(USER_KEY);
   }
  }
+
  renderLoggedOutHeader();
  showScreen("login");
  updatePreviews();
 }
+
 initializeDashboard();
 </script>
 </body>
