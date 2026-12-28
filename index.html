@@ -6,190 +6,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hungarian Roleplay Bot – Dashboard</title>
 <style>
-:root{
- --bg:#080713;--panel:rgba(25,19,46,.82);
- --line:rgba(164,125,255,.22);--text:#f7f3ff;
+:root {
+ --bg:#080713;--panel:rgba(25,19,46,.84);
+ --line:rgba(164,125,255,.23);--text:#f7f3ff;
  --muted:#aaa1c7;--purple:#8b5cff;
 }
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- background:
- radial-gradient(ellipse at 15% 0%,#30145b 0,transparent 38%),
- radial-gradient(ellipse at 90% 80%,#171d50 0,transparent 35%),var(--bg);
- color:var(--text);font:15px Inter,system-ui,Segoe UI,sans-serif;
- overflow-x:hidden
+ margin:0;min-height:100vh;color:var(--text);
+ background:radial-gradient(ellipse at 15% 0%,#30145b,transparent 38%),
+ radial-gradient(ellipse at 90% 80%,#171d50,transparent 35%),var(--bg);
+ font:15px Inter,system-ui,Segoe UI,sans-serif;overflow-x:hidden
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 #stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
-.star{
- position:absolute;border-radius:50%;background:white;
- box-shadow:0 0 8px 2px #a77bff;
- animation:drift linear infinite,twinkle ease-in-out infinite alternate
-}
+.star{position:absolute;border-radius:50%;background:white;box-shadow:0 0 8px 2px #a77bff;animation:drift linear infinite,twinkle ease-in-out infinite alternate}
 @keyframes drift{from{transform:translateY(110vh)}to{transform:translate(var(--dx),-15vh)}}
 @keyframes twinkle{from{opacity:.15}to{opacity:.9}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 header{
- height:76px;display:flex;align-items:center;
- padding:0 clamp(16px,5vw,65px);gap:25px;
- border-bottom:1px solid var(--line);background:#0b0818c9;
+ height:76px;display:flex;align-items:center;padding:0 clamp(16px,5vw,65px);
+ gap:25px;border-bottom:1px solid var(--line);background:#0b0818d9;
  backdrop-filter:blur(24px);position:sticky;top:0;z-index:5
 }
 .brand{font-size:21px;font-weight:900;letter-spacing:-.8px}
-.brand i{font-style:normal;color:#b58dff;margin-right:8px;text-shadow:0 0 20px #a36aff}
+.brand i{font-style:normal;color:#b58dff;margin-right:8px}
 .toplabel{color:var(--muted);font-size:11px;letter-spacing:2px}
 .header-user{margin-left:auto;display:flex;align-items:center;gap:12px}
-.avatar{
- width:36px;height:36px;border-radius:50%;display:grid;
- place-items:center;background:linear-gradient(135deg,#a65bff,#3d4ca0);
- font-weight:900
-}
-.discord-btn{
- display:flex;align-items:center;gap:9px;padding:11px 15px;
- border:1px solid #7880ff;background:#5865f2;color:white;
- border-radius:12px;font-weight:800;transition:.2s
-}
-.discord-btn:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.13)}
-.view{min-height:calc(100vh - 76px)}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a65bff,#3d4ca0);font-weight:900}
+.discord-btn{display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #7880ff;background:#5865f2;color:white;border-radius:12px;font-weight:800;transition:.2s}
+.discord-btn:hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .hidden{display:none!important}
+.view{min-height:calc(100vh - 76px)}
 .auth-screen{display:grid;place-items:center;padding:35px 18px}
-.glass{
- border:1px solid var(--line);border-radius:24px;
- background:linear-gradient(145deg,rgba(27,21,49,.92),rgba(14,12,28,.9));
- box-shadow:0 25px 90px #0007,0 0 35px #8955ff0b;
- backdrop-filter:blur(24px);animation:rise .5s both
-}
+.glass{border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(27,21,49,.92),rgba(14,12,28,.9));box-shadow:0 25px 90px #0007;backdrop-filter:blur(24px);animation:rise .5s both}
 .auth-card{width:min(680px,100%);padding:clamp(28px,5vw,52px);text-align:center}
-.orb{
- width:68px;height:68px;display:grid;place-items:center;
- margin:0 auto 22px;border-radius:23px;
- background:linear-gradient(135deg,#8154ed,#bd65ff);
- font-size:30px;box-shadow:0 0 45px #8955ff66
-}
+.orb{width:68px;height:68px;display:grid;place-items:center;margin:0 auto 22px;border-radius:23px;background:linear-gradient(135deg,#8154ed,#bd65ff);font-size:30px;box-shadow:0 0 45px #8955ff66}
 .eyebrow{color:#b28cff;font-size:11px;letter-spacing:2px;font-weight:900}
 .heading{font-size:clamp(28px,4vw,39px);margin:12px 0;letter-spacing:-1.2px}
 .sub{color:var(--muted);line-height:1.65;margin:0 auto 28px;max-width:550px}
-.btn{
- border:0;border-radius:11px;padding:12px 17px;
- background:linear-gradient(110deg,#7549ed,#b05bff);
- color:white;font-weight:800;box-shadow:0 7px 25px #814aff40;transition:.2s
-}
+.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(110deg,#7549ed,#b05bff);color:white;font-weight:800;box-shadow:0 7px 25px #814aff40;transition:.2s}
 .btn.ghost{background:#201a35;border:1px solid #49396b;box-shadow:none}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .hint{font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px}
 .server-wrap{width:min(850px,100%);padding:clamp(22px,4vw,40px)}
-.server-grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
- gap:14px;margin:25px 0
-}
-.server-card{
- display:flex;align-items:center;gap:12px;padding:15px;
- border:1px solid var(--line);border-radius:16px;background:#171329;min-width:0
-}
-.server-icon{
- width:45px;height:45px;flex-shrink:0;display:grid;place-items:center;
- border-radius:14px;background:linear-gradient(135deg,#7147e8,#a153ed);
- font-weight:900;overflow:hidden
-}
+.server-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:25px 0}
+.server-card{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--line);border-radius:16px;background:#171329;min-width:0}
+.server-icon{width:45px;height:45px;flex-shrink:0;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#7147e8,#a153ed);font-weight:900;overflow:hidden}
 .server-icon img{width:100%;height:100%;object-fit:cover}
 .server-info{min-width:0;flex:1}
 .server-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .server-info small{display:block;color:var(--muted);margin-top:5px}
-.server-empty{
- grid-column:1/-1;padding:26px;text-align:center;color:var(--muted);
- border:1px dashed #59427e;border-radius:14px;line-height:1.6
-}
-.layout{
- display:grid;grid-template-columns:245px minmax(0,1fr);
- max-width:1500px;margin:auto;min-height:calc(100vh - 76px)
-}
-aside{
- padding:28px 17px;border-right:1px solid var(--line);
- background:#0c0919a6;backdrop-filter:blur(15px)
-}
-.server-label{
- padding:15px;border:1px solid var(--line);border-radius:15px;
- background:var(--panel);margin-bottom:27px
-}
+.server-empty{grid-column:1/-1;padding:26px;text-align:center;color:var(--muted);border:1px dashed #59427e;border-radius:14px;line-height:1.6}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 76px)}
+aside{padding:28px 17px;border-right:1px solid var(--line);background:#0c0919a6;backdrop-filter:blur(15px)}
+.server-label{padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);margin-bottom:27px}
 .server-label small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.5px;margin-bottom:8px}
 .navtitle{font-size:10px;color:#887da9;font-weight:900;letter-spacing:1.7px;margin:22px 10px 10px}
-.nav{
- width:100%;display:flex;align-items:center;gap:12px;padding:14px 13px;
- border:1px solid transparent;border-radius:13px;background:transparent;
- color:#c9c1df;text-align:left;margin:5px 0;transition:.2s
-}
+.nav{width:100%;display:flex;align-items:center;gap:12px;padding:14px 13px;border:1px solid transparent;border-radius:13px;background:transparent;color:#c9c1df;text-align:left;margin:5px 0;transition:.2s}
 .nav:hover{background:#21183a;transform:translateX(3px)}
-.nav.active{
- color:white;background:linear-gradient(105deg,#7147e8d9,#a153edb8);
- border-color:#b08aff66;box-shadow:0 8px 28px #814bff38
-}
+.nav.active{color:white;background:linear-gradient(105deg,#7147e8d9,#a153edb8);border-color:#b08aff66;box-shadow:0 8px 28px #814bff38}
 .nav .ico{font-size:19px;width:24px;text-align:center}
 main{padding:clamp(23px,4vw,50px);max-width:1150px;width:100%;margin:0 auto}
 .page{display:none;animation:rise .4s both}
 .page.active{display:block}
 .page-heading{font-size:34px;margin:10px 0}
-.panel{
- padding:23px;margin-bottom:17px;border:1px solid var(--line);
- border-radius:19px;background:linear-gradient(145deg,rgba(27,21,49,.86),rgba(14,12,28,.84));
- box-shadow:0 18px 60px #0004;backdrop-filter:blur(20px)
-}
+.panel{padding:23px;margin-bottom:17px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(27,21,49,.86),rgba(14,12,28,.84));box-shadow:0 18px 60px #0004;backdrop-filter:blur(20px)}
 .panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 .panelhead h2{font-size:18px;margin:0}
 .status{font-size:10px;color:#c9b8ff;background:#35245c;padding:7px 10px;border-radius:30px}
 .columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.85fr);gap:17px}
 .field{margin:15px 0}
 .field label{display:block;font-weight:700;font-size:13px;margin-bottom:8px;color:#e5def6}
-.control{
- width:100%;border:1px solid #44365f;background:#0d0a19;
- color:white;border-radius:11px;padding:12px 13px;outline:none;transition:.2s
-}
+.control{width:100%;border:1px solid #44365f;background:#0d0a19;color:white;border-radius:11px;padding:12px 13px;outline:none;transition:.2s}
 .control:focus{border-color:#a47aff;box-shadow:0 0 0 3px #9a65ff20}
 textarea.control{min-height:120px;resize:vertical}
 .color{height:43px;padding:4px}
-.preview{
- min-height:150px;background:#303238;border-radius:12px;
- border-left:4px solid var(--accent,#8b5cff);padding:18px;
- color:#f0f0f0;overflow-wrap:anywhere;white-space:pre-wrap
-}
+.preview{min-height:150px;background:#303238;border-radius:12px;border-left:4px solid var(--accent,#8b5cff);padding:18px;color:#f0f0f0;overflow-wrap:anywhere;white-space:pre-wrap}
 .preview h3{margin:0 0 12px;font-size:17px}
 .preview p{line-height:1.55;margin:0}
-.preview footer{margin-top:17px;color:#b7bac2;font-size:11px}
 .switchrow{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid #ffffff10}
 .switch{appearance:none;width:43px;height:24px;background:#514960;border-radius:30px;position:relative;cursor:pointer;transition:.2s}
 .switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
 .switch:checked{background:#8955f5}
 .switch:checked:before{left:22px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.module-note{
- padding:12px 14px;border:1px solid #59427e;background:#201832;
- border-radius:11px;color:#cbbce9;font-size:12px;line-height:1.55;margin-top:15px
-}
-.toast{
- position:fixed;bottom:23px;right:23px;max-width:min(400px,calc(100vw - 46px));
- padding:14px 18px;border:1px solid #8e68d4;background:#211838;
- border-radius:12px;box-shadow:0 12px 35px #0008;z-index:20;animation:rise .25s
-}
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 15px}
- .server-label,.navtitle{display:none}
- .navwrap{display:flex;gap:7px;overflow-x:auto}
- .nav{white-space:nowrap;width:auto;margin:0}
- .columns{grid-template-columns:1fr}
- header{height:66px}
- .view{min-height:calc(100vh - 66px)}
-}
-@media(max-width:520px){
- .toplabel{display:none}
- header{padding:0 13px}
- .brand{font-size:17px}
- main{padding:22px 13px}
- .panel{padding:17px}
- .header-user .username{display:none}
- .discord-btn{font-size:0;padding:10px}
-}
+.module-note{padding:12px 14px;border:1px solid #59427e;background:#201832;border-radius:11px;color:#cbbce9;font-size:12px;line-height:1.55;margin-top:15px}
+.toast{position:fixed;bottom:23px;right:23px;max-width:min(400px,calc(100vw - 46px));padding:14px 18px;border:1px solid #8e68d4;background:#211838;border-radius:12px;box-shadow:0 12px 35px #0008;z-index:20;animation:rise .25s}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 15px}.server-label,.navtitle{display:none}.navwrap{display:flex;gap:7px;overflow-x:auto}.nav{white-space:nowrap;width:auto;margin:0}.columns{grid-template-columns:1fr}header{height:66px}.view{min-height:calc(100vh - 66px)}}
+@media(max-width:520px){.toplabel{display:none}header{padding:0 13px}.brand{font-size:17px}main{padding:22px 13px}.panel{padding:17px}.header-user .username{display:none}}
 </style>
 </head>
 <body>
@@ -211,7 +117,7 @@ textarea.control{min-height:120px;resize:vertical}
   <h1 class="heading">Üdv újra!</h1>
   <p class="sub">Jelentkezz be Discord-fiókoddal, hogy megtekinthesd azokat a szervereket, ahol a bot elérhető.</p>
   <button class="btn discord-btn" id="loginMain">◉ Bejelentkezés Discorddal</button>
-  <p class="hint">A szerverkezelés csak megfelelő Discord-jogosultság esetén jelenik meg.</p>
+  <p class="hint">A szerverkezelés megfelelő Discord-jogosultság esetén jelenik meg.</p>
  </div>
 </section>
 
@@ -252,37 +158,27 @@ textarea.control{min-height:120px;resize:vertical}
     <div class="columns">
      <div class="panel">
       <div class="panelhead"><h2>Embed szerkesztő</h2><span class="status">EDITOR</span></div>
-
       <div class="field">
        <label>Embed címe</label>
        <input class="control" id="embedTitle" maxlength="256" placeholder="Például: Üdvözlünk!">
       </div>
-
       <div class="field">
        <label>Leírás</label>
        <textarea class="control" id="embedDescription" maxlength="4096" placeholder="Írd ide az üzenetet..."></textarea>
       </div>
-
       <div class="field">
        <label>Discord csatorna</label>
-       <select class="control" id="embedChannel">
-        <option value="">Csatornák betöltése...</option>
-       </select>
+       <select class="control" id="embedChannel"><option value="">Csatornák betöltése...</option></select>
       </div>
-
       <div class="field">
        <label>Embed színe</label>
        <input class="control color" type="color" id="embedColor" value="#8b5cff">
       </div>
-
       <div class="row">
        <button class="btn" id="saveEmbed">💾 Vázlat mentése</button>
        <button class="btn ghost" id="clearEmbed">Új embed</button>
       </div>
-
-      <div class="module-note">
-       A Küldés gomb valódi Discord-embedet küld a kiválasztott csatornába.
-      </div>
+      <div class="module-note">A Küldés gomb valódi Discord-embedet küld a kiválasztott csatornába.</div>
      </div>
 
      <div class="panel">
@@ -308,7 +204,7 @@ textarea.control{min-height:120px;resize:vertical}
      <div class="panel">
       <div class="panelhead"><h2>👋 Welcomer beállítások</h2><span class="status">WELCOME</span></div>
       <div class="switchrow"><b>Üdvözlő rendszer</b><input type="checkbox" class="switch" id="welcomeEnabled" checked></div>
-      <div class="field"><label>Üdvözlő csatorna</label><select class="control moduleChannel" id="welcomeChannel"></select></div>
+      <div class="field"><label>Üdvözlő csatorna</label><select class="control" id="welcomeChannel"></select></div>
       <div class="field"><label>Embed cím</label><input class="control" id="welcomeTitle" value="👋 Üdvözlünk a szerveren!"></div>
       <div class="field"><label>Üzenet</label><textarea class="control" id="welcomeText">Szia {mention}! Örülünk, hogy csatlakoztál a(z) {server} szerverhez! 🎉</textarea></div>
       <div class="field"><label>Embed színe</label><input class="control color" type="color" id="welcomeColor" value="#8b5cff"></div>
@@ -332,7 +228,7 @@ textarea.control{min-height:120px;resize:vertical}
      <div class="panel">
       <div class="panelhead"><h2>🚪 Leaver beállítások</h2><span class="status">LEAVE</span></div>
       <div class="switchrow"><b>Távozó üzenetek</b><input type="checkbox" class="switch" id="leaveEnabled" checked></div>
-      <div class="field"><label>Távozó csatorna</label><select class="control moduleChannel" id="leaveChannel"></select></div>
+      <div class="field"><label>Távozó csatorna</label><select class="control" id="leaveChannel"></select></div>
       <div class="field"><label>Embed cím</label><input class="control" id="leaveTitle" value="👋 Egy tagunk távozott"></div>
       <div class="field"><label>Üzenet</label><textarea class="control" id="leaveText">Sajnáljuk, hogy elmész, {name}. Reméljük, még visszatérsz! 💜</textarea></div>
       <div class="field"><label>Embed színe</label><input class="control color" type="color" id="leaveColor" value="#a45bff"></div>
@@ -354,24 +250,21 @@ textarea.control{min-height:120px;resize:vertical}
 <div id="toastHost"></div>
 
 <script>
-const API_BASE = "https://hungarianroleplaybot.fadehost.app";
-const TOKEN_KEY = "hrp_dashboard_token";
-const USER_KEY = "hrp_dashboard_user";
+const API_BASE="https://hungarianroleplaybot.fadehost.app";
+const TOKEN_KEY="hrp_dashboard_token";
+const USER_KEY="hrp_dashboard_user";
+const $=id=>document.getElementById(id);
+let selectedGuild=null;
 
-const $ = id => document.getElementById(id);
-let selectedGuild = null;
-
-function notify(message) {
- const toast = document.createElement("div");
- toast.className = "toast";
- toast.textContent = message;
+function notify(message){
+ const toast=document.createElement("div");
+ toast.className="toast";
+ toast.textContent=message;
  $("toastHost").append(toast);
- setTimeout(() => toast.remove(), 3500);
+ setTimeout(()=>toast.remove(),3500);
 }
 
-// Csillagok
-const starHost = $("stars");
-for (let i=0;i<85;i++) {
+for(let i=0;i<85;i++){
  const star=document.createElement("i");
  star.className="star";
  const size=1+Math.random()*2;
@@ -381,43 +274,39 @@ for (let i=0;i<85;i++) {
  star.style.animationDuration=(12+Math.random()*22)+"s,"+(1+Math.random()*3)+"s";
  star.style.animationDelay=(-Math.random()*30)+"s,"+(-Math.random()*3)+"s";
  star.style.setProperty("--dx",(Math.random()*180-90)+"px");
- starHost.append(star);
+ $("stars").append(star);
 }
 
-function showScreen(name) {
+function showScreen(name){
  $("loginScreen").classList.toggle("hidden",name!=="login");
  $("serverScreen").classList.toggle("hidden",name!=="servers");
  $("dashboardScreen").classList.toggle("hidden",name!=="dashboard");
 }
 
-function apiRequest(path,options={}) {
+function apiRequest(path,options={}){
  const headers=new Headers(options.headers||{});
  const token=sessionStorage.getItem(TOKEN_KEY);
- if(token) headers.set("Authorization","Bearer "+token);
+ if(token)headers.set("Authorization","Bearer "+token);
  return fetch(API_BASE+path,{...options,headers});
 }
 
-function renderHeaderUser(user) {
+function renderHeaderUser(user){
  const host=$("headerUser");
  host.replaceChildren();
-
  const avatar=document.createElement("span");
  avatar.className="avatar";
  avatar.textContent=(user.username||"D").slice(0,1).toUpperCase();
-
  const name=document.createElement("span");
  name.className="username";
  name.textContent=user.username||"Discord-fiók";
-
  const logout=document.createElement("button");
  logout.className="btn ghost";
  logout.textContent="Kilépés";
  logout.onclick=logoutDiscord;
-
  host.append(avatar,name,logout);
 }
 
-function renderLoggedOutHeader() {
+function renderLoggedOutHeader(){
  const host=$("headerUser");
  host.replaceChildren();
  const button=document.createElement("button");
@@ -427,31 +316,28 @@ function renderLoggedOutHeader() {
  host.append(button);
 }
 
-function beginDiscordLogin() {
+function beginDiscordLogin(){
  location.href=API_BASE+"/login";
 }
 
 $("discordLogin").onclick=beginDiscordLogin;
 $("loginMain").onclick=beginDiscordLogin;
 
-async function handleDiscordCallback(code) {
- try {
+async function handleDiscordCallback(code){
+ try{
   const response=await fetch(API_BASE+"/api/auth/exchange",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({code})
   });
-
-  if(!response.ok) throw new Error("Login exchange failed");
-
+  if(!response.ok)throw new Error("Login exchange failed");
   const data=await response.json();
   sessionStorage.setItem(TOKEN_KEY,data.token);
   sessionStorage.setItem(USER_KEY,JSON.stringify(data.user));
-
   history.replaceState(null,"",location.pathname+location.search);
   renderHeaderUser(data.user);
   await loadDiscordServers();
- } catch(error) {
+ }catch(error){
   console.error(error);
   history.replaceState(null,"",location.pathname+location.search);
   notify("Nem sikerült a Discord-belépés. Próbáld újra!");
@@ -459,14 +345,13 @@ async function handleDiscordCallback(code) {
  }
 }
 
-async function loadDiscordServers() {
+async function loadDiscordServers(){
  showScreen("servers");
  const list=$("serverList");
  list.innerHTML='<div class="server-empty">Szerverek betöltése...</div>';
-
- try {
+ try{
   const response=await apiRequest("/api/guilds");
-  if(response.status===401) {
+  if(response.status===401){
    sessionStorage.removeItem(TOKEN_KEY);
    sessionStorage.removeItem(USER_KEY);
    renderLoggedOutHeader();
@@ -474,46 +359,36 @@ async function loadDiscordServers() {
    notify("A belépés lejárt. Jelentkezz be újra!");
    return;
   }
-  if(!response.ok) throw new Error("Server list loading failed");
-
+  if(!response.ok)throw new Error("Server list loading failed");
   const data=await response.json();
   const guilds=(data.guilds||[]).filter(g=>g.bot_present);
   list.replaceChildren();
-
-  if(!guilds.length) {
+  if(!guilds.length){
    list.innerHTML='<div class="server-empty">Nem találtunk olyan szervert, ahol a bot jelen van.</div>';
    return;
   }
-
   guilds.forEach(guild=>{
    const card=document.createElement("div");
    card.className="server-card";
-
    const icon=document.createElement("div");
    icon.className="server-icon";
-
-   if(guild.icon) {
+   if(guild.icon){
     const img=document.createElement("img");
     img.src=`https://cdn.discordapp.com/icons/${encodeURIComponent(guild.id)}/${encodeURIComponent(guild.icon)}.png?size=128`;
     img.alt="";
     icon.append(img);
-   } else {
+   }else{
     icon.textContent=(guild.name||"D").slice(0,1).toUpperCase();
    }
-
    const info=document.createElement("div");
    info.className="server-info";
-
    const name=document.createElement("b");
    name.textContent=guild.name||"Discord szerver";
-
    const status=document.createElement("small");
    status.textContent=guild.can_manage?"Kezelhető szerver":"Nincs kezelési jogosultság";
-
    info.append(name,status);
    card.append(icon,info);
-
-   if(guild.can_manage) {
+   if(guild.can_manage){
     const manage=document.createElement("button");
     manage.className="btn";
     manage.textContent="Kezelés";
@@ -522,77 +397,55 @@ async function loadDiscordServers() {
    }
    list.append(card);
   });
- } catch(error) {
+ }catch(error){
   console.error(error);
-  list.innerHTML='<div class="server-empty">Nem sikerült betölteni a szervereket. Ellenőrizd, hogy a FadeHost alkalmazás fut-e.</div>';
+  list.innerHTML='<div class="server-empty">Nem sikerült betölteni a szervereket. Ellenőrizd a FadeHost alkalmazást.</div>';
  }
 }
 
-async function openGuildDashboard(guild) {
- try {
-  const response=await apiRequest(
-   "/api/guilds/"+encodeURIComponent(guild.id)+"/select",
-   {method:"POST"}
-  );
-  if(!response.ok) throw new Error("Server selection failed");
-
+async function openGuildDashboard(guild){
+ try{
+  const response=await apiRequest("/api/guilds/"+encodeURIComponent(guild.id)+"/select",{method:"POST"});
+  if(!response.ok)throw new Error("Server selection failed");
   selectedGuild=guild;
   $("selectedServerName").textContent=guild.name;
   showScreen("dashboard");
   await loadChannels();
   loadGuildDrafts();
   updatePreviews();
- } catch(error) {
+ }catch(error){
   console.error(error);
   notify("Nem sikerült kiválasztani a szervert.");
  }
 }
 
-async function loadChannels() {
+async function loadChannels(){
  const selectors=[$("embedChannel"),$("welcomeChannel"),$("leaveChannel")];
-
- selectors.forEach(select=>{
-  select.innerHTML='<option value="">Csatornák betöltése...</option>';
- });
-
- try {
-  const response=await apiRequest(
-   "/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/channels"
-  );
-  if(!response.ok) throw new Error("Channel list failed");
-
+ selectors.forEach(s=>s.innerHTML='<option value="">Csatornák betöltése...</option>');
+ try{
+  const response=await apiRequest("/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/channels");
+  if(!response.ok)throw new Error("Channel list failed");
   const data=await response.json();
-  const channels=data.channels||[];
-
   selectors.forEach(select=>{
    select.innerHTML='<option value="">Válassz csatornát...</option>';
-
-   channels.forEach(channel=>{
+   (data.channels||[]).forEach(channel=>{
     const option=document.createElement("option");
     option.value=channel.id;
     option.textContent="#"+channel.name;
     select.append(option);
    });
-
-   if(!channels.length) {
+   if(!(data.channels||[]).length)
     select.innerHTML='<option value="">Nem található csatorna</option>';
-   }
   });
- } catch(error) {
+ }catch(error){
   console.error(error);
-  selectors.forEach(select=>{
-   select.innerHTML='<option value="">Nem sikerült betölteni</option>';
-  });
+  selectors.forEach(s=>s.innerHTML='<option value="">Nem sikerült betölteni</option>');
   notify("Nem sikerült betölteni a csatornákat. Ellenőrizd a bot jogosultságait.");
  }
 }
 
-async function logoutDiscord() {
- try {
-  await apiRequest("/api/auth/logout",{method:"POST"});
- } catch(error) {
-  console.error(error);
- }
+async function logoutDiscord(){
+ try{await apiRequest("/api/auth/logout",{method:"POST"});}catch(e){console.error(e);}
  sessionStorage.removeItem(TOKEN_KEY);
  sessionStorage.removeItem(USER_KEY);
  selectedGuild=null;
@@ -603,78 +456,60 @@ async function logoutDiscord() {
 $("logoutBtn").onclick=logoutDiscord;
 $("backServers").onclick=loadDiscordServers;
 
-// Navigáció
 document.querySelectorAll(".nav").forEach(button=>{
  button.addEventListener("click",()=>{
-  document.querySelectorAll(".nav").forEach(item=>{
-   item.classList.toggle("active",item===button);
-  });
-  document.querySelectorAll(".page").forEach(page=>{
-   page.classList.toggle("active",page.id===button.dataset.page);
-  });
+  document.querySelectorAll(".nav").forEach(item=>item.classList.toggle("active",item===button));
+  document.querySelectorAll(".page").forEach(page=>page.classList.toggle("active",page.id===button.dataset.page));
  });
 });
 
-// Helyi vázlatok
-function storageKey(module) {
+function storageKey(module){
  return "hrp_"+(selectedGuild?selectedGuild.id:"default")+"_"+module;
 }
-
-function saveLocal(module,data) {
+function saveLocal(module,data){
  localStorage.setItem(storageKey(module),JSON.stringify(data));
 }
-
-function loadLocal(module) {
- try {
-  return JSON.parse(localStorage.getItem(storageKey(module))||"null");
- } catch {
-  return null;
- }
+function loadLocal(module){
+ try{return JSON.parse(localStorage.getItem(storageKey(module))||"null");}
+ catch{return null;}
 }
 
-function loadGuildDrafts() {
- const embed=loadLocal("embed");
- if(embed) {
-  $("embedTitle").value=embed.title||"";
-  $("embedDescription").value=embed.description||"";
-  $("embedChannel").value=embed.channel||"";
-  $("embedColor").value=embed.color||"#8b5cff";
+function loadGuildDrafts(){
+ const e=loadLocal("embed");
+ if(e){
+  $("embedTitle").value=e.title||"";
+  $("embedDescription").value=e.description||"";
+  $("embedChannel").value=e.channel||"";
+  $("embedColor").value=e.color||"#8b5cff";
  }
-
- const welcome=loadLocal("welcome");
- if(welcome) {
-  $("welcomeEnabled").checked=welcome.enabled!==false;
-  $("welcomeChannel").value=welcome.channel||"";
-  $("welcomeTitle").value=welcome.title||"";
-  $("welcomeText").value=welcome.text||"";
-  $("welcomeColor").value=welcome.color||"#8b5cff";
+ const w=loadLocal("welcome");
+ if(w){
+  $("welcomeEnabled").checked=w.enabled!==false;
+  $("welcomeChannel").value=w.channel||"";
+  $("welcomeTitle").value=w.title||"";
+  $("welcomeText").value=w.text||"";
+  $("welcomeColor").value=w.color||"#8b5cff";
  }
-
- const leave=loadLocal("leave");
- if(leave) {
-  $("leaveEnabled").checked=leave.enabled!==false;
-  $("leaveChannel").value=leave.channel||"";
-  $("leaveTitle").value=leave.title||"";
-  $("leaveText").value=leave.text||"";
-  $("leaveColor").value=leave.color||"#a45bff";
+ const l=loadLocal("leave");
+ if(l){
+  $("leaveEnabled").checked=l.enabled!==false;
+  $("leaveChannel").value=l.channel||"";
+  $("leaveTitle").value=l.title||"";
+  $("leaveText").value=l.text||"";
+  $("leaveColor").value=l.color||"#a45bff";
  }
  updatePreviews();
 }
 
-// EMBED ELŐNÉZET
-function updateEmbedPreview() {
+function updateEmbedPreview(){
  $("embedPreviewTitle").textContent=$("embedTitle").value||"Embed címe";
  $("embedPreviewDescription").textContent=$("embedDescription").value||"Itt jelenik meg az üzeneted előnézete.";
  $("embedPreview").style.setProperty("--accent",$("embedColor").value);
 }
-
-["embedTitle","embedDescription","embedColor"].forEach(id=>{
- $(id).addEventListener("input",updateEmbedPreview);
-});
+["embedTitle","embedDescription","embedColor"].forEach(id=>$(id).addEventListener("input",updateEmbedPreview));
 
 $("saveEmbed").onclick=()=>{
- if(!selectedGuild) return notify("Előbb válassz szervert!");
-
+ if(!selectedGuild)return notify("Előbb válassz szervert!");
  saveLocal("embed",{
   title:$("embedTitle").value,
   description:$("embedDescription").value,
@@ -683,7 +518,6 @@ $("saveEmbed").onclick=()=>{
  });
  notify("Embed vázlat elmentve ezen az eszközön.");
 };
-
 $("clearEmbed").onclick=()=>{
  $("embedTitle").value="";
  $("embedDescription").value="";
@@ -693,68 +527,48 @@ $("clearEmbed").onclick=()=>{
  notify("Új embed létrehozva.");
 };
 
-// VALÓDI DISCORD EMBEDKÜLDÉS
 $("sendEmbed").onclick=async()=>{
- if(!selectedGuild) return notify("Előbb válassz szervert!");
-
+ if(!selectedGuild)return notify("Előbb válassz szervert!");
  const channelId=$("embedChannel").value;
  const title=$("embedTitle").value.trim();
  const description=$("embedDescription").value.trim();
- const color=$("embedColor").value;
-
- if(!channelId) return notify("Válassz egy Discord-csatornát!");
- if(!title&&!description) return notify("Adj címet vagy leírást az embedhez!");
-
+ if(!channelId)return notify("Válassz Discord-csatornát!");
+ if(!title&&!description)return notify("Adj címet vagy leírást az embedhez!");
  const button=$("sendEmbed");
  button.disabled=true;
  button.textContent="Küldés...";
-
- try {
-  const response=await apiRequest(
-   "/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/embed",
-   {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({
-     channel_id:channelId,
-     title,
-     description,
-     color
-    })
-   }
-  );
-
+ try{
+  const response=await apiRequest("/api/guilds/"+encodeURIComponent(selectedGuild.id)+"/embed",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    channel_id:channelId,
+    title,
+    description,
+    color:$("embedColor").value
+   })
+  });
   const data=await response.json();
-  if(!response.ok) throw new Error(data.error||"Discord küldési hiba");
-
+  if(!response.ok)throw new Error(data.error||"Discord küldési hiba");
   $("embedStatus").textContent="Sikeresen elküldve a Discordra!";
   notify("Az embed sikeresen elküldve!");
- } catch(error) {
+ }catch(error){
   console.error(error);
   $("embedStatus").textContent=error.message;
   notify("Hiba: "+error.message);
- } finally {
+ }finally{
   button.disabled=false;
   button.textContent="🚀 Küldés Discordra";
  }
 };
 
-// WELCOMER ELŐNÉZET
-function updateWelcomePreview() {
+function updateWelcomePreview(){
  const server=selectedGuild?selectedGuild.name:"Szerver";
  $("welcomePreviewTitle").textContent=$("welcomeTitle").value||"Üdvözlőüzenet";
- $("welcomePreviewText").textContent=$("welcomeText").value
-  .replaceAll("{mention}","@ÚjTag")
-  .replaceAll("{name}","ÚjTag")
-  .replaceAll("{server}",server)
-  .replaceAll("{count}","128");
+ $("welcomePreviewText").textContent=$("welcomeText").value.replaceAll("{mention}","@ÚjTag").replaceAll("{name}","ÚjTag").replaceAll("{server}",server).replaceAll("{count}","128");
  $("welcomePreview").style.setProperty("--accent",$("welcomeColor").value);
 }
-
-["welcomeTitle","welcomeText","welcomeColor"].forEach(id=>{
- $(id).addEventListener("input",updateWelcomePreview);
-});
-
+["welcomeTitle","welcomeText","welcomeColor"].forEach(id=>$(id).addEventListener("input",updateWelcomePreview));
 $("saveWelcome").onclick=()=>{
  saveLocal("welcome",{
   enabled:$("welcomeEnabled").checked,
@@ -766,22 +580,13 @@ $("saveWelcome").onclick=()=>{
  notify("Welcomer vázlat elmentve ezen az eszközön.");
 };
 
-// LEAVER ELŐNÉZET
-function updateLeavePreview() {
+function updateLeavePreview(){
  const server=selectedGuild?selectedGuild.name:"Szerver";
  $("leavePreviewTitle").textContent=$("leaveTitle").value||"Távozó üzenet";
- $("leavePreviewText").textContent=$("leaveText").value
-  .replaceAll("{mention}","@Tag")
-  .replaceAll("{name}","Tag")
-  .replaceAll("{server}",server)
-  .replaceAll("{count}","128");
+ $("leavePreviewText").textContent=$("leaveText").value.replaceAll("{mention}","@Tag").replaceAll("{name}","Tag").replaceAll("{server}",server).replaceAll("{count}","128");
  $("leavePreview").style.setProperty("--accent",$("leaveColor").value);
 }
-
-["leaveTitle","leaveText","leaveColor"].forEach(id=>{
- $(id).addEventListener("input",updateLeavePreview);
-});
-
+["leaveTitle","leaveText","leaveColor"].forEach(id=>$(id).addEventListener("input",updateLeavePreview));
 $("saveLeave").onclick=()=>{
  saveLocal("leave",{
   enabled:$("leaveEnabled").checked,
@@ -793,50 +598,43 @@ $("saveLeave").onclick=()=>{
  notify("Leaver vázlat elmentve ezen az eszközön.");
 };
 
-function updatePreviews() {
+function updatePreviews(){
  updateEmbedPreview();
  updateWelcomePreview();
  updateLeavePreview();
 }
 
-// INDÍTÁS
-async function initializeDashboard() {
+async function initializeDashboard(){
  const params=new URLSearchParams(location.hash.slice(1));
  const code=params.get("oauth_code");
  const error=params.get("oauth_error");
-
- if(error) {
+ if(error){
   history.replaceState(null,"",location.pathname+location.search);
-  notify("A Discord-bejelentkezés megszakadt.");
+  notify("A Discord-belépés megszakadt.");
   showScreen("login");
   return;
  }
-
- if(code) {
+ if(code){
   await handleDiscordCallback(code);
   return;
  }
-
  const token=sessionStorage.getItem(TOKEN_KEY);
-
- if(token) {
-  try {
+ if(token){
+  try{
    const user=JSON.parse(sessionStorage.getItem(USER_KEY)||"{}");
    renderHeaderUser(user);
    await loadDiscordServers();
    return;
-  } catch(error) {
+  }catch(error){
    console.error(error);
    sessionStorage.removeItem(TOKEN_KEY);
    sessionStorage.removeItem(USER_KEY);
   }
  }
-
  renderLoggedOutHeader();
  showScreen("login");
  updatePreviews();
 }
-
 initializeDashboard();
 </script>
 </body>
